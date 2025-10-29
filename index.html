@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-R">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Input Mahasiswa (Layout 1+2)</title>
+    
+    <style>
+        /* Pengaturan Dasar Halaman */
+        body {
+            /* Font system dikembalikan */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* === PENGATURAN LAYOUT (1 KIRI, 2 KANAN) === */
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+
+        .main-layout {
+            display: flex;
+            flex-wrap: wrap; 
+            gap: 25px;       
+        }
+
+        /* CSS Kolom Kiri dikembalikan seperti semula */
+        .column-left {
+            flex: 1; 
+            min-width: 350px; 
+        }
+
+        .column-right {
+            flex: 1.5;
+            min-width: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* === STYLING UNTUK BOX === */
+        .box {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            padding: 25px;
+        }
+
+        /* Judul (h2) rata kiri dan kapital di awal */
+        h2 {
+            text-align: left;
+            color: #2c3e50;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            text-transform: capitalize; 
+        }
+
+        /* === STYLING FORMULIR (BOX 1) === */
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold; 
+            color: #555;
+            text-transform: uppercase; 
+        }
+        
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="number"],
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        
+        /* ================================================== */
+        /* PERUBAHAN DI SINI: font-weight: bold ditambahkan */
+        /* Warna placeholder abu-abu pudar */
+        .form-group input::placeholder {
+            color: #adb5bd; 
+            opacity: 1; 
+            font-weight: bold; /* Dibuat bold */
+        }
+        .form-group input::-ms-input-placeholder {
+            color: #adb5bd;
+            font-weight: bold; /* Dibuat bold */
+        }
+        .form-group select {
+            color: #333; 
+        }
+        .form-group select:invalid {
+            color: #adb5bd; 
+            font-weight: bold; /* Dibuat bold */
+        }
+        /* ================================================== */
+        
+        .form-group select option {
+            color: #333; 
+            font-weight: normal; 
+        }
+        
+        /* Tombol Kirim Data (Abu-abu, Kapital) */
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: #6c757d; 
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase; 
+            transition: background-color 0.3s;
+        }
+        .btn-submit:hover {
+            background-color: #5a6268; 
+        }
+
+        /* ================================================== */
+        /* PERUBAHAN DI SINI: font-weight: bold ditambahkan */
+        .fake-input-info {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc; 
+            border-radius: 6px; 
+            box-sizing: border-box;
+            font-size: 16px; 
+            color: #adb5bd; /* Warna teks dibuat sangat pudar (seperti placeholder) */
+            text-align: left; 
+            margin-top: 18px; 
+            font-weight: bold; /* Dibuat bold */
+            display: flex;
+            align-items: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #e9ecef; /* Latar belakang abu-abu pudar */
+        }
+        
+        /* Tambahkan emoji lampu sebelum teks */
+        .fake-input-info:before {
+            content: '💡'; /* Emoji lampu */
+            margin-right: 8px;
+            font-size: 18px;
+        }
+        /* ================================================== */
+        
+        /* === STYLING INFORMASI (BOX 2) === */
+        .info-box p {
+            line-height: 1.6;
+            font-size: 15px;
+        }
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+            line-height: 1.7;
+        }
+        .info-box li {
+            position: relative; 
+            padding-left: 25px;
+            margin-bottom: 8px;
+        }
+        .info-box li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #333; /* Warna centang hitam */
+        }
+        
+        /* === STYLING TABEL (BOX 3) - ABU-ABU & PUTIH === */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+        table.data-mahasiswa {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table.data-mahasiswa th,
+        table.data-mahasiswa td {
+            padding: 12px 15px;
+            border: 1px solid #ddd; 
+            text-align: left;
+            line-height: 1.5; 
+        }
+        table.data-mahasiswa thead th {
+            background-color: #e9ecef; /* Header Abu-abu */
+            font-weight: 700;
+            color: #333;
+        }
+        
+        table.data-mahasiswa tbody tr {
+            background-color: #ffffff; /* Semua baris data putih */
+        }
+
+        table.data-mahasiswa tbody tr:hover {
+            background-color: #f1f1f1; 
+        }
+        
+        table.data-mahasiswa th:first-child,
+        table.data-mahasiswa td:first-child {
+            width: 50px;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="main-layout">
+
+            <div class="column-left">
+                <div class="box">
+                    <h2>Input Data</h2>
+                    
+                    <form id="form-mahasiswa">
+                        
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap</label>
+                            <input type="text" id="nama" name="nama_lengkap" placeholder="Masukkan nama" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="nim">NIM</label>
+                            <input type="text" id="nim" name="nim" placeholder="2411102441032" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="semester">Semester</label>
+                            <input type="number" id="semester" name="semester" placeholder="1-8" min="1" max="8" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="prodi">Program Studi</label>
+                            <select id="prodi" name="program_studi" required>
+                                <option value="">~ Pilih ~</option>
+                                <option value="Teknik Informatika">Teknik Informatika</option>
+                                <option value="Sistem Informasi">Sistem Informasi</option>
+                                <option value="Manajemen">Manajemen</option>
+                                <option value="Akuntansi">Akuntansi</option>
+                                <option value="DKV">Desain Komunikasi Visual</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="email@example" required>
+                        </div>
+                        
+                        <button type="submit" class="btn-submit">KIRIM DATA</button>
+                        
+                        <div class="fake-input-info">
+                            Isi data Mahasiswa dengan benar
+                        </div>
+
+                    </form>
+                </div>
+
+            </div> <div class="column-right">
+                
+                <div class="box info-box">
+                    <h2>Informasi Pengiriman</h2>
+                    <p><strong>Apa yang terjadi saat anda klik "Kirim Data"?</strong></p>
+                    <ul>
+                        <li>Data ditampilkan di console</li>
+                        <li>Data disimpan diarray</li>
+                        <li>Jumlah data di-update</li>
+                        <li>Form akan kosong kembali</li>
+                    </ul>
+
+                </div>
+
+                <div class="box">
+                    <h2>Table Mahasiswa</h2>
+                    
+                    <div class="table-wrapper">
+                        <table class="data-mahasiswa">
+                            <thead>
+                                <tr>
+                                    <th>NO</th>
+                                    <th>NAMA</th>
+                                    <th>INFO</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabel-body">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div> </div> </div> <script>
+        // Data awal
+        let dataMahasiswa = [
+            {
+                nama: "M. Rizehan Noor",
+                nim: "2411102441032",
+                semester: 3,
+                prodi: "TI",
+                email: "rizehannoor@gmail.com"
+            },
+            {
+                nama: "Kamal Ilham",
+                nim: "2411102441015",
+                semester: 3,
+                prodi: "TI",
+                email: "kamalilham25@gmail.com"
+            }
+        ];
+
+        const form = document.getElementById('form-mahasiswa');
+        const tabelBody = document.getElementById('tabel-body');
+        
+        function renderTabel() {
+            tabelBody.innerHTML = "";
+            
+            dataMahasiswa.forEach((mhs, index) => {
+                let barisBaru = document.createElement('tr');
+                
+                const infoData = `<b>Prodi:</b> ${mhs.prodi}<br><b>Semester:</b> ${mhs.semester}`;
+
+                barisBaru.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${mhs.nama}</td>
+                    <td>${infoData}</td>
+                `;
+                tabelBody.appendChild(barisBaru);
+            });
+        }
+        
+        function handleFormSubmit(event) {
+            event.preventDefault(); 
+            
+            const dataBaru = {
+                nama: document.getElementById('nama').value,
+                nim: document.getElementById('nim').value,
+                semester: document.getElementById('semester').value,
+                prodi: document.getElementById('prodi').value,
+                email: document.getElementById('email').value
+            };
+            
+            console.log("Data baru yang dikirim:", dataBaru);
+            dataMahasiswa.push(dataBaru);
+            form.reset();
+            renderTabel();
+        }
+        
+        document.addEventListener('DOMContentLoaded', renderTabel);
+        form.addEventListener('submit', handleFormSubmit);
+
+    </script>
+
+</body>
+</html>
